@@ -58,7 +58,10 @@ class LecturerController extends Controller
      */
     public function show(Lecturer $lecturer)
     {
-        //
+        return view('lecturers.show', [
+            'title' => 'Show Lecturer',
+            'lecturer' => $lecturer,
+        ]);
     }
 
     /**
