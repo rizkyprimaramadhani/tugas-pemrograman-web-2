@@ -19,7 +19,8 @@
 
     {{-- Tombol Tambah Lecturer --}}
     <div class="d-flex justify-content-end mb-3">
-        <a class="btn btn-danger rounded-pill px-4" href="{{ route('lecturers.create') }}">
+        <a class="btn btn-danger rounded-pill px-4"
+            href="{{ route('lecturers.create') }}" role="button">
             + Tambah Lecturer
         </a>
     </div>
@@ -67,32 +68,26 @@
                     <th scope="col">Email</th>
                     <th scope="col">No. Telepon</th>
                     <th scope="col">Jumlah MK</th>
+                    <th scope="col">Aksi</th>
                 </tr>
             </thead>
 
             <tbody class="table-dark">
-                @forelse ($lecturers as $lecturer)
+
+                @foreach ($lecturers as $lecturer)
                     <tr class="bg-dark text-white">
 
                         <th scope="row">
                             {{ $loop->iteration }}
                         </th>
 
-                        <td>
-                            {{ $lecturer->nama_dosen }}
-                        </td>
+                        <td>{{ $lecturer->nama_dosen }}</td>
 
-                        <td>
-                            {{ $lecturer->nidn }}
-                        </td>
+                        <td>{{ $lecturer->nidn }}</td>
 
-                        <td>
-                            {{ $lecturer->email }}
-                        </td>
+                        <td>{{ $lecturer->email }}</td>
 
-                        <td>
-                            {{ $lecturer->no_telepon }}
-                        </td>
+                        <td>{{ $lecturer->no_telepon }}</td>
 
                         <td class="text-center">
                             <span class="badge rounded-pill bg-info text-dark">
@@ -100,15 +95,22 @@
                             </span>
                         </td>
 
-                    </tr>
+                        {{-- Tombol Edit --}}
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
 
-                @empty
-                    <tr>
-                        <td colspan="6" class="text-center">
-                            Belum ada data Lecturer.
+                                <a class="fw-bold btn btn-info rounded-pill px-2 btn-sm"
+                                    href="{{ route('lecturers.edit', $lecturer) }}"
+                                    role="button">
+                                    Edit
+                                </a>
+
+                            </div>
                         </td>
+
                     </tr>
-                @endforelse
+                @endforeach
+
             </tbody>
 
         </table>

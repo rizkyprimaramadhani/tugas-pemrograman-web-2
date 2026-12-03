@@ -16,3 +16,5 @@ Route::delete('/taskrecording/{taskrecording}', [TaskrecordingController::class,
 Route::get('/lecturers', [LecturerController::class, 'index'])->name('lecturers.index');
 Route::get('/lecturers/create', [LecturerController::class, 'create'])->name('lecturers.create');
 Route::post('/lecturers', [LecturerController::class, 'store'])->name('lecturers.store');
+Route::get('/lecturers/{lecturer}/edit', [LecturerController::class, 'edit'])->name('lecturers.edit');
+Route::put('/lecturers/{lecturer}', [LecturerController::class, 'update'])->name('lecturers.update');

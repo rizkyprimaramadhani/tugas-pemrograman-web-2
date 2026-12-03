@@ -67,7 +67,7 @@ class TaskrecordingController extends Controller
         ]);
 
         Taskrecording::create($validated);
-        return to_route('taskrecording.index')->withSuccess('Data berhasil ditambahkan'); 
+        return to_route('taskrecording.index')->withSuccess('Data berhasil ditambahkan!'); 
     }
 
     /**
@@ -126,7 +126,7 @@ class TaskrecordingController extends Controller
         ]);
 
         $taskrecording->update($validated);
-        return to_route('taskrecording.index')->withSuccess('Data berhasil diubah'); 
+        return to_route('taskrecording.index')->withSuccess('Data berhasil diubah!'); 
     }
 
     /**
@@ -135,6 +135,6 @@ class TaskrecordingController extends Controller
     public function destroy(Taskrecording $taskrecording)
     {
         $taskrecording->delete($taskrecording);
-        return to_route('taskrecording.index')->withSuccess('Data berhasil dihapus');
+        return to_route('taskrecording.index')->withSuccess('Data berhasil dihapus!');
     }
 }

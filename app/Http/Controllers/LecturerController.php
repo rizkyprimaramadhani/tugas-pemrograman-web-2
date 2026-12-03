@@ -10,7 +10,6 @@ class LecturerController extends Controller
     /**
      * Display a listing of the resource.
      */
-   
     public function index()
     {
         $lecturers = Lecturer::withCount('courses')->latest()->get();
@@ -41,18 +40,17 @@ class LecturerController extends Controller
      */
     public function store(Request $request)
     {
-            $validated = $request->validate([
-            'nama_dosen' => 'required|string|max:255',
-            'nidn' => 'required|digits:10|unique:lecturers,nidn',
-            'email' => 'required|email|unique:lecturers,email',
-            'no_telepon' => 'required|digits_between:10,15',
+        $validated = $request->validate([
+            'nama_dosen' => ['required', 'string', 'max:255'],
+            'nidn' => ['required', 'digits:10', 'unique:lecturers,nidn'],
+            'email' => ['required', 'email', 'unique:lecturers,email'],
+            'no_telepon' => ['required', 'digits_between:10,15'],
         ]);
 
         Lecturer::create($validated);
 
-        return redirect()
-            ->route('lecturers.index')
-            ->with('success', 'Data Lecturer berhasil ditambahkan!');
+        return to_route('lecturers.index')
+            ->withSuccess('Data Lecturer berhasil ditambahkan!');
     }
 
     /**
@@ -68,7 +66,10 @@ class LecturerController extends Controller
      */
     public function edit(Lecturer $lecturer)
     {
-        //
+        return view('lecturers.edit', [
+            'title' => 'Edit Lecturer',
+            'lecturer' => $lecturer,
+        ]);
     }
 
     /**
@@ -76,7 +77,17 @@ class LecturerController extends Controller
      */
     public function update(Request $request, Lecturer $lecturer)
     {
-        //
+        $validated = $request->validate([
+            'nama_dosen' => ['required', 'string', 'max:255'],
+            'nidn' => ['required', 'digits:10', 'unique:lecturers,nidn,' . $lecturer->id],
+            'email' => ['required', 'email', 'unique:lecturers,email,' . $lecturer->id],
+            'no_telepon' => ['required', 'digits_between:10,15'],
+        ]);
+
+        $lecturer->update($validated);
+
+        return to_route('lecturers.index')
+            ->withSuccess('Data Lecturer berhasil diubah!');
     }
 
     /**
