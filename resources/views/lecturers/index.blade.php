@@ -17,6 +17,13 @@
         Kelola, pantau, dan lihat informasi dosen beserta mata kuliah yang diampu.
     </p>
 
+    {{-- Tombol Tambah Lecturer --}}
+    <div class="d-flex justify-content-end mb-3">
+        <a class="btn btn-danger rounded-pill px-4" href="{{ route('lecturers.create') }}">
+            + Tambah Lecturer
+        </a>
+    </div>
+
     {{-- Summary Cards --}}
     <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
 

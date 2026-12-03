@@ -10,15 +10,16 @@ class LecturerController extends Controller
     /**
      * Display a listing of the resource.
      */
+   
     public function index()
     {
-        $lecturers = Lecturer::withCount('courses')->get();
+        $lecturers = Lecturer::withCount('courses')->latest()->get();
 
         $totalLecturer = Lecturer::count();
         $totalCourse = \App\Models\Course::count();
 
-       return view('lecturers.index', [
-            'title' => 'Data Lecturer',
+        return view('lecturers.index', [
+            'title' => 'Lecturer',
             'lecturers' => $lecturers,
             'totalLecturer' => $totalLecturer,
             'totalCourse' => $totalCourse,
@@ -30,7 +31,9 @@ class LecturerController extends Controller
      */
     public function create()
     {
-        //
+        return view('lecturers.create', [
+            'title' => 'Create Lecturer',
+        ]);
     }
 
     /**
@@ -38,7 +41,18 @@ class LecturerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+            $validated = $request->validate([
+            'nama_dosen' => 'required|string|max:255',
+            'nidn' => 'required|digits:10|unique:lecturers,nidn',
+            'email' => 'required|email|unique:lecturers,email',
+            'no_telepon' => 'required|digits_between:10,15',
+        ]);
+
+        Lecturer::create($validated);
+
+        return redirect()
+            ->route('lecturers.index')
+            ->with('success', 'Data Lecturer berhasil ditambahkan!');
     }
 
     /**

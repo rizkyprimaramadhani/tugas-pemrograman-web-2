@@ -14,3 +14,5 @@ Route::put('/taskrecording/{taskrecording}', [TaskrecordingController::class, 'u
 Route::delete('/taskrecording/{taskrecording}', [TaskrecordingController::class, 'destroy'])->name('taskrecording.destroy');
 
 Route::get('/lecturers', [LecturerController::class, 'index'])->name('lecturers.index');
+Route::get('/lecturers/create', [LecturerController::class, 'create'])->name('lecturers.create');
+Route::post('/lecturers', [LecturerController::class, 'store'])->name('lecturers.store');
