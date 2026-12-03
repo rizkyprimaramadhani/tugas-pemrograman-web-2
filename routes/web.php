@@ -18,3 +18,4 @@ Route::get('/lecturers/create', [LecturerController::class, 'create'])->name('le
 Route::post('/lecturers', [LecturerController::class, 'store'])->name('lecturers.store');
 Route::get('/lecturers/{lecturer}/edit', [LecturerController::class, 'edit'])->name('lecturers.edit');
 Route::put('/lecturers/{lecturer}', [LecturerController::class, 'update'])->name('lecturers.update');
+Route::delete('/lecturers/{lecturer}', [LecturerController::class, 'destroy'])->name('lecturers.destroy');

@@ -104,7 +104,15 @@
                                     role="button">
                                     Edit
                                 </a>
+                                
+                                <form action="{{ route('lecturers.destroy', $lecturer) }}" method="POST" class="d-inline">
+                                    @method('DELETE')
+                                    @csrf
 
+                                    <button type="submit" class="btn btn-danger rounded-pill px-2 btn-sm" onclick="return confirm('Anda Yakin ?')">
+                                        Delete
+                                    </button>
+                                </form>
                             </div>
                         </td>
 

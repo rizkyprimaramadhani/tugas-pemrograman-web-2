@@ -95,6 +95,9 @@ class LecturerController extends Controller
      */
     public function destroy(Lecturer $lecturer)
     {
-        //
+        $lecturer->delete();
+
+        return to_route('lecturers.index')
+            ->withSuccess('Data Lecturer berhasil dihapus!');
     }
 }
