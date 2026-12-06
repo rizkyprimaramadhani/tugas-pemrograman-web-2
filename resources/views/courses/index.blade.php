@@ -84,9 +84,15 @@
 
                         <td>{{ $course->lecturer->nama_dosen }}</td>
 
-                        <td class="text-center">
+                       <td class="text-center">
+
+                            <a href="{{ route('courses.show', $course->id) }}"
+                                class="btn btn-success btn-sm rounded-pill px-3">
+                                Show
+                            </a>
+
                             <a href="{{ route('courses.edit', $course->id) }}"
-                                class="btn btn-warning btn-sm rounded-pill px-3">
+                                class="btn btn-info btn-sm rounded-pill px-3">
                                 Edit
                             </a>
 
@@ -96,9 +102,10 @@
 
                                 <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3"
                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data Course ini?')">
-                                    Delete
+                                    Hapus
                                 </button>
                             </form>
+
                         </td>
 
                     </tr>
