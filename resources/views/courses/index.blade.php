@@ -86,9 +86,19 @@
 
                         <td class="text-center">
                             <a href="{{ route('courses.edit', $course->id) }}"
-                                class="btn btn-info btn-sm rounded-pill px-3">
+                                class="btn btn-warning btn-sm rounded-pill px-3">
                                 Edit
                             </a>
+
+                            <form action="{{ route('courses.destroy', $course->id) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3"
+                                    onclick="return confirm('Apakah Anda yakin ingin menghapus data Course ini?')">
+                                    Delete
+                                </button>
+                            </form>
                         </td>
 
                     </tr>
@@ -97,5 +107,6 @@
             </tbody>
         </table>
     </div>
+
 
 </x-app>

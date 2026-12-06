@@ -104,6 +104,8 @@ class CourseController extends Controller
      */
     public function destroy(Course $course)
     {
-        //
+        $course->delete();
+
+        return to_route('courses.index')->withSuccess('Data Course Berhasil Dihapus!');
     }
 }
