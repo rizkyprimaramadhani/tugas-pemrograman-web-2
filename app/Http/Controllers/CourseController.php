@@ -12,7 +12,15 @@ class CourseController extends Controller
      */
     public function index()
     {
-        //
+        $courses = Course::with('lecturer')->latest()->get();
+
+        $totalLecturer = \App\Models\Lecturer::count();
+
+        return view('courses.index', [
+            'title' => 'Course',
+            'courses' => $courses,
+            'totalLecturer' => $totalLecturer,
+        ]);
     }
 
     /**

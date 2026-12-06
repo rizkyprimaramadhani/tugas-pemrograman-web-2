@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LecturerController;
 use App\Http\Controllers\TaskrecordingController;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,5 @@ Route::get('/lecturers/{lecturer}', [LecturerController::class, 'show'])->name('
 Route::get('/lecturers/{lecturer}/edit', [LecturerController::class, 'edit'])->name('lecturers.edit');
 Route::put('/lecturers/{lecturer}', [LecturerController::class, 'update'])->name('lecturers.update');
 Route::delete('/lecturers/{lecturer}', [LecturerController::class, 'destroy'])->name('lecturers.destroy');
+
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
