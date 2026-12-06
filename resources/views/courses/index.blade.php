@@ -83,8 +83,13 @@
                         <td>{{ $course->nama_mk }}</td>
 
                         <td>{{ $course->lecturer->nama_dosen }}</td>
-                        
-                        <td></td>
+
+                        <td class="text-center">
+                            <a href="{{ route('courses.edit', $course->id) }}"
+                                class="btn btn-info btn-sm rounded-pill px-3">
+                                Edit
+                            </a>
+                        </td>
 
                     </tr>
                 @endforeach

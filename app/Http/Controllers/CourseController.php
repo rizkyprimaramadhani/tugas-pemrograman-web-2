@@ -70,7 +70,13 @@ class CourseController extends Controller
      */
     public function edit(Course $course)
     {
-        //
+        $lecturers = Lecturer::all();
+
+        return view('courses.edit', [
+            'title' => 'Edit Course',
+            'course' => $course,
+            'lecturers' => $lecturers,
+        ]);
     }
 
     /**
@@ -78,7 +84,19 @@ class CourseController extends Controller
      */
     public function update(Request $request, Course $course)
     {
-        //
+            $validated = $request->validate([
+            'lecturer_id' => ['required', 'exists:lecturers,id'],
+            'kode_mk' => ['required', 'string', 'max:255', 'unique:courses,kode_mk,' . $course->id],
+            'nama_mk' => ['required', 'string', 'max:255'],
+            'sks' => ['required', 'integer', 'min:1', 'max:6'],
+            'semester' => ['required', 'integer', 'min:1', 'max:8'],
+            'kelas' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['required', 'string'],
+        ]);
+
+        $course->update($validated);
+
+        return to_route('courses.index')->withSuccess('Data Course Berhasil Diubah!');
     }
 
     /**
