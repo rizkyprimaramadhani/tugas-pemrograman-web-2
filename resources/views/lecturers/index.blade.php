@@ -82,7 +82,13 @@
                         {{-- Tombol Aksi --}}
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-
+                                {{-- Tombol Show --}}
+                                <a class="fw-bold btn btn-success rounded-pill px-2 btn-sm"
+                                    href="{{ route('lecturers.show', $lecturer) }}"
+                                    role="button">
+                                    Show
+                                </a>
+                                
                                 {{-- Tombol Edit --}}
                                 <a class="fw-bold btn btn-info rounded-pill px-2 btn-sm"
                                     href="{{ route('lecturers.edit', $lecturer) }}"
@@ -90,12 +96,6 @@
                                     Edit
                                 </a>
 
-                                {{-- Tombol Show --}}
-                                <a class="fw-bold btn btn-success rounded-pill px-2 btn-sm"
-                                    href="{{ route('lecturers.show', $lecturer) }}"
-                                    role="button">
-                                    Show
-                                </a>
 
                                 {{-- Tombol Delete --}}
                                 <form action="{{ route('lecturers.destroy', $lecturer) }}" method="POST" class="d-inline">
