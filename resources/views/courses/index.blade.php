@@ -19,7 +19,7 @@
 
     {{-- Tombol Tambah Course --}}
     <div class="d-flex justify-content-end mb-3">
-        <a class="btn btn-danger rounded-pill px-4" href="#" role="button">
+        <a class="btn btn-danger rounded-pill px-4" href="{{ route('courses.create') }}" role="button">
             + Tambah Course
         </a>
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lecturer;
 use App\Models\Course;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,7 @@ class CourseController extends Controller
 
         return view('courses.index', [
             'title' => 'Course',
-            'courses' => $courses,
+            'courses' => $courses,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
             'totalLecturer' => $totalLecturer,
         ]);
     }
@@ -28,7 +29,12 @@ class CourseController extends Controller
      */
     public function create()
     {
-        //
+        $lecturers = Lecturer::all();
+
+        return view('courses.create', [
+            'title' => 'Create Course',
+            'lecturers' => $lecturers,
+        ]);
     }
 
     /**
@@ -36,7 +42,19 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'lecturer_id' => ['required', 'exists:lecturers,id'],
+            'kode_mk' => ['required', 'string', 'max:255', 'unique:courses,kode_mk'],
+            'nama_mk' => ['required', 'string', 'max:255'],
+            'sks' => ['required', 'integer', 'min:1', 'max:6'],
+            'semester' => ['required', 'integer', 'min:1', 'max:8'],
+            'kelas' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['required', 'string'],
+        ]);
+
+        Course::create($validated);
+
+        return to_route('courses.index')->withSuccess('Data Course Berhasil Ditambahkan!');
     }
 
     /**

@@ -111,7 +111,8 @@
                         <a class="nav-link {{ request()->routeIs('lecturers.*') ? 'active' : '' }}" 
                             href="{{ route('lecturers.index') }}">Lecturers</a>
 
-                        <a class="nav-link" href="#">Courses</a>
+                        <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}" 
+                            href="{{ route('courses.index') }}">Courses</a>
 
                     </div>
                 </div>
@@ -124,7 +125,7 @@
             <h1 class="fw-bold">{{ $title }}</h1>
 
             <p class="mb-0 mt-2">
-                Solusi sederhana untuk mengelola dan memantau tugas kuliahmu.
+                Kelola dan pantau informasi mata kuliah beserta dosen pengampunya.
             </p>
         </div>
 
