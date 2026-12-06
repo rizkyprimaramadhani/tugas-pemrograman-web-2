@@ -58,7 +58,7 @@
 
     {{-- Tabel Lecturer --}}
     <div class="table-responsive">
-        <table class="table table-bordered table-dark table-hover">
+        <table id="lecturersTable" class="table table-bordered table-dark table-hover">
 
             <thead class="text-center">
                 <tr class="table-dark">

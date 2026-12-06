@@ -70,7 +70,7 @@
 
     </div>
 
-    <table class="table table-bordered table-dark table-hover">
+    <table id="taskrecordingsTable" class="table table-bordered table-dark table-hover">
         <thead class="text-center">
             <tr class="table-dark">
                 <th scope="col">No.</th>
